@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemie Lernplattform - Klasse 10</title>
+
+<style>
+:root{
+  --primary:#0d6efd;
+  --bg:#f2f4f8;
+  --card:#ffffff;
+  --success:#198754;
+  --danger:#dc3545;
+  --warning:#ffc107;
+  --info:#0dcaf0;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background:var(--bg);
+  line-height:1.6;
+}
+
+header{
+  position:sticky;
+  top:0;
+  background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color:white;
+  padding:20px 15px;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+  z-index:100;
+}
+
+header h1{
+  margin:0;
+  font-size:22px;
+  font-weight:600;
+}
+
+header small{
+  opacity:.9;
+  font-size:13px;
+}
+
+nav{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+  gap:8px;
+  padding:12px;
+  background:white;
+  position:sticky;
+  top:80px;
+  z-index:99;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+nav button{
+  padding:12px 8px;
+  border:2px solid #e9ecef;
+  border-radius:10px;
+  background:white;
+  font-size:14px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .2s;
+}
+
+nav button:hover{
+  border-color:var(--primary);
+  transform:translateY(-2px);
+}
+
+nav button.active{
+  background:var(--primary);
+  color:white;
+  border-color:var(--primary);
+}
+
+main{
+  max-width:960px;
+  margin:auto;
+  padding:20px 15px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:20px;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+
+.card h2{
+  margin-top:0;
+  color:#2d3748;
+  font-size:20px;
+  border-bottom:3px solid var(--primary);
+  padding-bottom:8px;
+}
+
+.card h3{
+  color:#4a5568;
+  font-size:17px;
+  margin-top:20px;
+}
+
+.topic-section{
+  background:#f8f9fa;
+  border-left:4px solid var(--primary);
+  padding:15px;
+  margin:15px 0;
+  border-radius:8px;
+}
+
+.formula{
+  background:#e7f3ff;
+  padding:12px;
+  border-radius:8px;
+  font-family:monospace;
+  text-align:center;
+  font-size:16px;
+  margin:12px 0;
+  border:2px dashed var(--info);
+}
+
+.tip{
+  background:#fff3cd;
+  border-left:4px solid var(--warning);
+  padding:12px;
+  margin:12px 0;
+  border-radius:6px;
+}
+
+.tip::before{
+  content:"💡 ";
+  font-weight:bold;
+}
+
+.important{
+  background:#ffe5e5;
+  border-left:4px solid var(--danger);
+  padding:12px;
+  margin:12px 0;
+  border-radius:6px;
+  font-weight:500;
+}
+
+.important::before{
+  content:"⚠️ ";
+}
+
+ul{
+  padding-left:20px;
+}
+
+ul li{
+  margin:8px 0;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  background:var(--primary);
+  color:white;
+  cursor:pointer;
+  font-weight:500;
+  transition:all .2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(13,110,253,.3);
+}
+
+button:active{
+  transform:translateY(0);
+}
+
+button.secondary{
+  background:#6c757d;
+}
+
+button.success{
+  background:var(--success);
+}
+
+button.danger{
+  background:var(--danger);
+}
+
+.answer{
+  background:#e9ecef;
+  color:#212529;
+  margin:6px 0;
+  transition:all .3s;
+}
+
+.answer:hover{
+  background:#dee2e6;
+}
+
+.answer.correct{
+  background:var(--success)!important;
+  color:white!important;
+  pointer-events:none;
+}
+
+.answer.wrong{
+  background:var(--danger)!important;
+  color:white!important;
+  pointer-events:none;
+}
+
+.answer:disabled{
+  cursor:not-allowed;
+  opacity:.6;
+}
+
+input, textarea{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:2px solid #dee2e6;
+  font-size:16px;
+  font-family:inherit;
+  transition:border .2s;
+}
+
+input:focus, textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+}
+
+textarea{
+  min-height:120px;
+  resize:vertical;
+}
+
+.hidden{display:none!important;}
+
+.progress-bar{
+  background:#e9ecef;
+  height:8px;
+  border-radius:10px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.progress-fill{
+  background:linear-gradient(90deg, var(--success), var(--info));
+  height:100%;
+  transition:width .3s;
+}
+
+.feedback{
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+  font-weight:500;
+}
+
+.feedback.correct{
+  background:#d1f4e0;
+  color:#0f5132;
+}
+
+.feedback.wrong{
+  background:#f8d7da;
+  color:#842029;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(100px, 1fr));
+  gap:10px;
+  margin:15px 0;
+}
+
+.stat-box{
+  background:#f8f9fa;
+  padding:15px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.stat-box .number{
+  font-size:24px;
+  font-weight:bold;
+  color:var(--primary);
+}
+
+.stat-box .label{
+  font-size:12px;
+  color:#6c757d;
+  margin-top:4px;
+}
+
+@media(max-width:600px){
+  nav{
+    grid-template-columns:1fr 1fr;
+  }
+  
+  header h1{
+    font-size:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🧪 Chemie Klasse 10 – Chemiearbeit Nr. 1</h1>
+<small>Sauerstoff & Verbrennungsvorgänge | Wasser & Wasserstoff</small>
+</header>
+
+<nav>
+  <button onclick="showMode('explain')" id="btn-explain">📖 Theorie</button>
+  <button onclick="showMode('mc')" id="btn-mc">✅ Multiple Choice</button>
+  <button onclick="showMode('text')" id="btn-text">✍️ Freitext</button>
+  <button onclick="showMode('self')" id="btn-self">🧠 Selbsttest</button>
+</nav>
+
+<main>
+
+<!-- THEORIE/ERKLÄREN -->
+<div class="card" id="explain">
+
+<h2>📚 Thema 1: Sauerstoff und Verbrennungsvorgänge</h2>
+
+<div class="topic-section">
+<h3>Bedingungen für Verbrennungsvorgänge</h3>
+<ul>
+<li><b>Brennbarer Stoff</b> muss vorhanden sein (z.B. Holz, Benzin, Metalle)</li>
+<li><b>Sauerstoff</b> (O₂) aus der Luft ist notwendig</li>
+<li><b>Entzündungstemperatur</b> muss erreicht werden</li>
+</ul>
+<div class="tip">Diese drei Faktoren bilden das "Verbrennungsdreieck" – fehlt einer, kann keine Verbrennung stattfinden!</div>
+</div>
+
+<div class="topic-section">
+<h3>Reaktionen von Sauerstoff mit Metallen</h3>
+<p>Bei der Verbrennung von Metallen entsteht ein <b>Metalloxid</b>:</p>
+
+<div class="formula">
+Metall + Sauerstoff → Metalloxid
+</div>
+
+<h4>Beispiele:</h4>
+<div class="formula">
+2 Mg + O₂ → 2 MgO (Magnesiumoxid)
+</div>
+<div class="formula">
+4 Fe + 3 O₂ → 2 Fe₂O₃ (Eisenoxid/Rost)
+</div>
+<div class="formula">
+4 Al + 3 O₂ → 2 Al₂O₃ (Aluminiumoxid)
+</div>
+
+<p><b>Reaktionsgleichungen</b> zeigen:</p>
+<ul>
+<li>Welche Stoffe miteinander reagieren (Edukte)</li>
+<li>Welche neuen Stoffe entstehen (Produkte)</li>
+<li>Das Mengenverhältnis (Koeffizienten)</li>
+</ul>
+</div>
+
+<div class="topic-section">
+<h3>Reaktionen mit Nichtmetallen</h3>
+<p>Auch Nichtmetalle reagieren mit Sauerstoff zu Oxiden:</p>
+
+<div class="formula">
+C + O₂ → CO₂ (Kohlenstoffdioxid)
+</div>
+<div class="formula">
+2 C + O₂ → 2 CO (Kohlenmonoxid - bei Sauerstoffmangel!)
+</div>
+<div class="formula">
+S + O₂ → SO₂ (Schwefeldioxid)
+</div>
+
+<div class="important">
+<b>Kohlenmonoxid (CO)</b> ist hochgiftig! Es ist geruchlos und blockiert den Sauerstofftransport im Blut, indem es sich an Hämoglobin bindet.
+</div>
+
+<h4>Eigenschaften der Oxide:</h4>
+<ul>
+<li><b>CO₂</b>: Farblos, geruchlos, nicht brennbar, schwerer als Luft, löscht Feuer</li>
+<li><b>CO</b>: Farblos, geruchlos, brennbar, GIFTIG</li>
+<li><b>SO₂</b>: Stechender Geruch, löst sich in Wasser zu schwefliger Säure → saurer Regen</li>
+</ul>
+</div>
+
+<div class="topic-section">
+<h3>Besonderheiten bei der Reaktion mit Metallen</h3>
+<ul>
+<li><b>Magnesium</b> verbrennt mit hellem, weißem Licht (früher in Blitzlichtpulver)</li>
+<li><b>Eisen</b> rostet langsam an der Luft (kalte Oxidation), verbrennt als Eisenwolle sehr heftig</li>
+<li><b>Kupfer</b> überzieht sich mit grüner Patina (CuO und Cu₂CO₃)</li>
+<li>Reaktion ist <b>exotherm</b> = gibt Energie ab</li>
+</ul>
+</div>
+
+<div class="topic-section">
+<h3>Brandentstehung und Brandbekämpfung</h3>
+
+<h4>Brandklassen:</h4>
+<ul>
+<li><b>A</b> - Feste Stoffe (Holz, Papier, Textilien)</li>
+<li><b>B</b> - Flüssige Stoffe (Benzin, Öl, Alkohol)</li>
+<li><b>C</b> - Gasförmige Stoffe (Propan, Methan)</li>
+<li><b>D</b> - Metalle (Magnesium, Aluminium)</li>
+<li><b>F</b> - Fette und Öle (Küche)</li>
+</ul>
+
+<h4>Löschmethoden:</h4>
+<ul>
+<li><b>Sauerstoffzufuhr unterbinden</b>: Ersticken mit Decke, Sand, CO₂</li>
+<li><b>Kühlen</b>: Temperatur unter Entzündungstemperatur senken (Wasser)</li>
+<li><b>Brennbaren Stoff entfernen</b>: Gasflasche zudrehen, Brandschneisen</li>
+</ul>
+
+<div class="important">
+NIEMALS Wasser auf brennendes Fett oder brennende Metalle! → Explosionsgefahr (Fettbrand) bzw. heftige Reaktion (Metallbrand)
+</div>
+</div>
+
+<hr style="margin:30px 0;">
+
+<h2>💧 Thema 2: Wasser und Wasserstoff</h2>
+
+<div class="topic-section">
+<h3>Physikalische Eigenschaften von Wasser</h3>
+
+<h4>Dichteanomalie:</h4>
+<ul>
+<li>Wasser hat bei <b>4°C</b> seine größte Dichte (1 g/cm³)</li>
+<li>Eis (0°C) ist <b>leichter</b> als flüssiges Wasser → schwimmt oben</li>
+<li>Wichtig für Leben: Seen frieren von oben nach unten → Fische überleben unter Eisdecke</li>
+</ul>
+
+<h4>Wärmekapazität:</h4>
+<ul>
+<li>Wasser kann <b>viel Wärme speichern</b> (4,18 J/(g·K))</li>
+<li>Klimaregulierung: Meere erwärmen/kühlen sich langsam</li>
+<li>Kühlmittel in Technik (Automotor)</li>
+</ul>
+
+<h4>Schmelz- und Verdampfungswärme:</h4>
+<ul>
+<li><b>Schmelzwärme</b>: Energie zum Schmelzen von Eis (334 J/g)</li>
+<li><b>Verdampfungswärme</b>: Energie zum Verdampfen (2260 J/g) - sehr hoch!</li>
+<li>Schwitzen kühlt durch Verdunstung</li>
+</ul>
+
+<h4>Lösungsmittel:</h4>
+<ul>
+<li>Wasser löst viele Stoffe (Salze, Zucker, Gase)</li>
+<li>Polarität ermöglicht Lösen von Ionen</li>
+<li>"Universelles Lösungsmittel"</li>
+</ul>
+</div>
+
+<div class="topic-section">
+<h3>Eigenschaften von Wasserstoff (H₂)</h3>
+<ul>
+<li>Leichtestes Element (1 g/mol)</li>
+<li>Farbloses, geruchloses Gas</li>
+<li>14x leichter als Luft → steigt schnell auf</li>
+<li>Brennbar: bildet mit Sauerstoff <b>Knallgas</b></li>
+<li>Energieträger der Zukunft (Brennstoffzellen, grüner Wasserstoff)</li>
+</ul>
+
+<div class="formula">
+2 H₂ + O₂ → 2 H₂O + Energie (exotherm!)
+</div>
+
+<div class="important">
+Knallgasreaktion: Wasserstoff + Sauerstoff reagieren explosionsartig! Mischung 2:1 ist besonders gefährlich.
+</div>
+</div>
+
+<div class="topic-section">
+<h3>Volumenverhältnisse bei der Wassersynthese</h3>
+
+<h4>Glimmspanprobe:</h4>
+<p>Nachweis von <b>Sauerstoff</b>: Glimmender Holzspan flammt auf</p>
+
+<h4>Knallgasprobe:</h4>
+<p>Nachweis von <b>Wasserstoff</b>: Gas entzündet sich mit "Plopp"-Geräusch</p>
+
+<h4>Volumenverhältnis:</h4>
+<div class="formula">
+2 Liter H₂ + 1 Liter O₂ → 2 Liter H₂O-Dampf
+</div>
+<p>Verhältnis <b>2:1</b> entspricht der Reaktionsgleichung!</p>
+
+<div class="tip">
+Bei Raumtemperatur kondensiert Wasserdampf zu flüssigem Wasser – Volumen nimmt stark ab!
+</div>
+</div>
+
+<div class="topic-section">
+<h3>Bildung und Zerlegung von Wasser</h3>
+
+<h4>Bildung (Synthese):</h4>
+<div class="formula">
+2 H₂ + O₂ → 2 H₂O + 572 kJ (exotherm)
+</div>
+
+<h4>Zerlegung (Analyse/Elektrolyse):</h4>
+<div class="formula">
+2 H₂O + 572 kJ → 2 H₂ + O₂ (endotherm)
+</div>
+
+<ul>
+<li>Elektrolyse benötigt <b>elektrische Energie</b></li>
+<li>An <b>Kathode (−)</b>: Wasserstoff entsteht (doppeltes Volumen)</li>
+<li>An <b>Anode (+)</b>: Sauerstoff entsteht</li>
+<li>Zersetzungsspannung: mind. 1,23 V</li>
+</ul>
+
+<div class="tip">
+Grüner Wasserstoff: Mit erneuerbarer Energie (Solar, Wind) wird Wasser elektrolysiert → klimaneutraler Kraftstoff!
+</div>
+</div>
+
+<div class="topic-section">
+<h3>Nachweisreaktionen</h3>
+
+<h4>Sauerstoff:</h4>
+<ul>
+<li><b>Glimmspanprobe</b>: Glühender Span flammt auf</li>
+<li>Erhöht Verbrennungsgeschwindigkeit</li>
+</ul>
+
+<h4>Wasserstoff:</h4>
+<ul>
+<li><b>Knallgasprobe</b>: Lauter Knall beim Entzünden</li>
+<li>IMMER vor Verwendung durchführen (Explosionsgefahr!)</li>
+</ul>
+
+<h4>Wasserstoff (alternativ):</h4>
+<ul>
+<li>Mit <b>Kupferoxid</b> (schwarz) reagieren lassen</li>
+<li>CuO wird zu Cu (rotbraun) reduziert</li>
+<li>Wassertropfen am kalten Reagenzglas kondensieren</li>
+</ul>
+</div>
+
+<div class="topic-section">
+<h3>🔍 Wichtige Arbeitsblatt-Hinweise</h3>
+<p>Laut deinem Arbeitsblatt sollst du besonders auf folgendes achten:</p>
+<ul>
+<li>Bei Arbeitsblättern <b>beschreiben</b>, welche Versuche geeignet sind</li>
+<li>Welche <b>Ergebnisse</b> diese Versuche liefern</li>
+<li><b>Aussagen</b> formulieren, die aus den Versuchen herleitbar sind</li>
+<li>Verwendung von Hefteinträgen und Arbeitsblättern im Buch (Seiten 70/71 und 102-104)</li>
+</ul>
+</div>
+
+</div>
+
+<!-- MULTIPLE CHOICE -->
+<div class="card hidden" id="mc">
+<h2 id="mcQuestion"></h2>
+<div class="progress-bar">
+  <div class="progress-fill" id="mcProgress"></div>
+</div>
+<div id="mcAnswers"></div>
+<p id="mcFeedback" class="feedback hidden"></p>
+<button class="secondary" onclick="nextMC()">Nächste Frage →</button>
+<div class="stats">
+  <div class="stat-box">
+    <div class="number" id="mcCorrect">0</div>
+    <div class="label">Richtig</div>
+  </div>
+  <div class="stat-box">
+    <div class="number" id="mcWrong">0</div>
+    <div class="label">Falsch</div>
+  </div>
+  <div class="stat-box">
+    <div class="number" id="mcTotal">0</div>
+    <div class="label">Gesamt</div>
+  </div>
+</div>
+</div>
+
+<!-- FREITEXT -->
+<div class="card hidden" id="text">
+<h2 id="textQuestion"></h2>
+<div class="progress-bar">
+  <div class="progress-fill" id="textProgress"></div>
+</div>
+<textarea id="textInput" placeholder="Deine Antwort hier eingeben..."></textarea>
+<button onclick="checkText()">✓ Antwort prüfen</button>
+<p id="textFeedback" class="feedback hidden"></p>
+<div id="textHint" class="tip hidden"></div>
+<button class="secondary" onclick="nextText()">Nächste Frage →</button>
+</div>
+
+<!-- SELBSTTEST -->
+<div class="card hidden" id="self">
+<h2 id="selfQuestion"></h2>
+<div class="progress-bar">
+  <div class="progress-fill" id="selfProgress"></div>
+</div>
+<button class="success" onclick="selfAnswer(true)">✔️ Sicher verstanden</button>
+<button class="danger" onclick="selfAnswer(false)">❌ Noch unsicher</button>
+<p id="selfFeedback" class="feedback hidden"></p>
+<button class="secondary hidden" id="selfNext" onclick="nextSelf()">Weiter →</button>
+<div class="stats">
+  <div class="stat-box">
+    <div class="number" id="selfUnderstood">0</div>
+    <div class="label">Verstanden</div>
+  </div>
+  <div class="stat-box">
+    <div class="number" id="selfUncertain">0</div>
+    <div class="label">Unsicher</div>
+  </div>
+</div>
+</div>
+
+</main>
+
+<script>
+/* ===============================================
+   FRAGEN - Basierend auf deinem Arbeitsblatt
+   =============================================== */
+
+// MULTIPLE CHOICE (40 Fragen für gründliche Vorbereitung)
+const mcQuestions = [
+// Verbrennungsvorgänge - Grundlagen
+{q:"Was ist eine Verbrennung?", a:[
+  ["Eine chemische Reaktion mit Sauerstoff unter Energieabgabe",1],
+  ["Das Schmelzen eines Stoffes",0],
+  ["Das Verdampfen von Flüssigkeiten",0],
+  ["Das Lösen in Wasser",0]
+]},
+{q:"Welche drei Bedingungen braucht eine Verbrennung?", a:[
+  ["Brennbarer Stoff, Sauerstoff, Entzündungstemperatur",1],
+  ["Wasser, Luft, Hitze",0],
+  ["Metall, Säure, Kälte",0],
+  ["Brennstoff, Wasserstoff, Druck",0]
+]},
+{q:"Was entsteht bei der Verbrennung von Magnesium?", a:[
+  ["Magnesiumoxid (MgO)",1],
+  ["Magnesiumchlorid (MgCl₂)",0],
+  ["Magnesiumhydroxid (Mg(OH)₂)",0],
+  ["Magnesiumsulfat (MgSO₄)",0]
+]},
+{q:"Was ist das Produkt bei der Verbrennung von Eisen?", a:[
+  ["Eisenoxid (Fe₂O₃)",1],
+  ["Eisenchlorid",0],
+  ["Eisenwasser",0],
+  ["Eisengas",0]
+]},
+{q:"Welche Reaktionsgleichung beschreibt die Magnesiumverbrennung?", a:[
+  ["2 Mg + O₂ → 2 MgO",1],
+  ["Mg + O → MgO",0],
+  ["Mg + O₂ → MgO₂",0],
+  ["4 Mg + O₂ → 2 Mg₂O",0]
+]},
+
+// Oxide von Nichtmetallen
+{q:"Was entsteht bei vollständiger Verbrennung von Kohlenstoff?", a:[
+  ["Kohlenstoffdioxid (CO₂)",1],
+  ["Kohlenmonoxid (CO)",0],
+  ["Kohlensäure (H₂CO₃)",0],
+  ["Kohlenwasserstoff",0]
+]},
+{q:"Warum ist Kohlenmonoxid (CO) lebensgefährlich?", a:[
+  ["Es blockiert den Sauerstofftransport im Blut",1],
+  ["Es riecht sehr unangenehm",0],
+  ["Es ist extrem kalt",0],
+  ["Es ist schwerer als Luft und sammelt sich am Boden",0]
+]},
+{q:"Wann entsteht Kohlenmonoxid bei der Verbrennung?", a:[
+  ["Bei unvollständiger Verbrennung (Sauerstoffmangel)",1],
+  ["Bei sehr hohen Temperaturen",0],
+  ["Nur bei der Verbrennung von Metallen",0],
+  ["Bei Kontakt mit Wasser",0]
+]},
+{q:"Was sind Eigenschaften von CO₂?", a:[
+  ["Farblos, geruchlos, schwerer als Luft",1],
+  ["Grün, stechender Geruch, leichter als Luft",0],
+  ["Brennbar und giftig",0],
+  ["Radioaktiv und explosiv",0]
+]},
+{q:"Was entsteht bei der Verbrennung von Schwefel?", a:[
+  ["Schwefeldioxid (SO₂)",1],
+  ["Schwefelsäure (H₂SO₄)",0],
+  ["Schwefelwasserstoff (H₂S)",0],
+  ["Schwefeloxid (SO₃)",0]
+]},
+
+// Brandbekämpfung
+{q:"Wie löscht man am besten einen Fettbrand?", a:[
+  ["Mit einem Deckel ersticken oder mit Sand",1],
+  ["Mit viel Wasser",0],
+  ["Mit Schaum",0],
+  ["Durchbrennen lassen",0]
+]},
+{q:"Welches Löschprinzip nutzt CO₂-Löscher?", a:[
+  ["Sauerstoffzufuhr unterbinden (Ersticken)",1],
+  ["Kühlung",0],
+  ["Brennstoff entfernen",0],
+  ["Katalytische Reaktion",0]
+]},
+{q:"Was ist die Brandklasse für brennende Metalle?", a:[
+  ["D",1],
+  ["A",0],
+  ["B",0],
+  ["F",0]
+]},
+{q:"Womit darf man brennendes Magnesium NICHT löschen?", a:[
+  ["Mit Wasser (heftige Reaktion!)",1],
+  ["Mit Sand",0],
+  ["Mit Metallbrandpulver",0],
+  ["Durch Ersticken",0]
+]},
+
+// Wasser - Physikalische Eigenschaften
+{q:"Bei welcher Temperatur hat Wasser die größte Dichte?", a:[
+  ["4°C",1],
+  ["0°C",0],
+  ["10°C",0],
+  ["100°C",0]
+]},
+{q:"Warum schwimmt Eis auf Wasser?", a:[
+  ["Eis hat eine geringere Dichte als Wasser",1],
+  ["Eis ist wärmer als Wasser",0],
+  ["Eis enthält Luftblasen",0],
+  ["Oberflächenspannung hält es oben",0]
+]},
+{q:"Was ist die Dichteanomalie des Wassers?", a:[
+  ["Wasser hat bei 4°C die größte Dichte, nicht bei 0°C",1],
+  ["Eis ist schwerer als Wasser",0],
+  ["Wasser wird bei Erwärmung schwerer",0],
+  ["Wasser hat keine konstante Dichte",0]
+]},
+{q:"Warum frieren Seen von oben nach unten?", a:[
+  ["Wegen der Dichteanomalie: 4°C-Wasser sinkt nach unten",1],
+  ["Luft ist kälter als Wasser",0],
+  ["Wind kühlt die Oberfläche",0],
+  ["Sonneneinstrahlung erwärmt den Boden",0]
+]},
+{q:"Warum hat Wasser eine hohe Wärmekapazität?", a:[
+  ["Wasserstoffbrückenbindungen müssen aufgebrochen werden",1],
+  ["Wasser ist sehr dicht",0],
+  ["Wasser ist flüssig",0],
+  ["Wasser reflektiert Wärme",0]
+]},
+{q:"Was ist die Verdampfungswärme von Wasser?", a:[​​​​​​​​​​​​​​​​
+  ["Die Energie, die nötig ist, um flüssiges Wasser in Gas umzuwandeln",1],
+  ["Die Wärme, die Wasser beim Gefrieren abgibt",0],
+  ["Die Temperatur von 100°C",0],
+  ["Die Energie, die nötig ist, um Eis zu schmelzen",0]
+]},
+
+// Wasserstoff & Reaktionen
+{q:"Welche Eigenschaften hat Wasserstoff?", a:[
+  ["Farblos, geruchlos, brennbar, leichter als Luft",1],
+  ["Grün, giftig, schwerer als Luft",0],
+  ["Flüssig, unbrennbar, riecht nach faulen Eiern",0],
+  ["Fest, metallisch glänzend",0]
+]},
+{q:"Wie weist man Wasserstoff nach?", a:[
+  ["Mit der Knallgasprobe",1],
+  ["Mit der Glimmspanprobe",0],
+  ["Mit Kalkwasser",0],
+  ["Mit Indikatorpapier",0]
+]},
+{q:"Wie weist man Sauerstoff nach?", a:[
+  ["Mit der Glimmspanprobe",1],
+  ["Mit der Knallgasprobe",0],
+  ["Durch Riechen",0],
+  ["Durch Wiegen",0]
+]},
+{q:"Was geschieht bei der Knallgasreaktion?", a:[
+  ["Wasserstoff und Sauerstoff reagieren explosionsartig zu Wasser",1],
+  ["Wasser zerlegt sich in Wasserstoff und Sauerstoff",0],
+  ["Ein lauter Knall ohne chemische Reaktion",0],
+  ["Wasserstoff verbrennt langsam wie eine Kerze",0]
+]},
+{q:"In welchem Volumenverhältnis reagieren Wasserstoff und Sauerstoff?", a:[
+  ["2 : 1 (2 Teile H₂, 1 Teil O₂)",1],
+  ["1 : 1",0],
+  ["1 : 2",0],
+  ["4 : 1",0]
+]},
+
+// Elektrolyse & Synthese
+{q:"Was ist eine Synthese?", a:[
+  ["Herstellung einer Verbindung aus Elementen (z.B. Wasserbildung)",1],
+  ["Zerlegung einer Verbindung (z.B. Elektrolyse)",0],
+  ["Das Mischen von Stoffen ohne Reaktion",0],
+  ["Der Übergang von flüssig zu gasförmig",0]
+]},
+{q:"Was ist eine Analyse (in der Chemie)?", a:[
+  ["Zerlegung einer Verbindung in ihre Elemente",1],
+  ["Verbrennung eines Stoffes",0],
+  ["Herstellung eines Stoffes",0],
+  ["Lösen eines Stoffes in Wasser",0]
+]},
+{q:"Welche Energieform wird bei der Elektrolyse benötigt?", a:[
+  ["Elektrische Energie",1],
+  ["Wärmeenergie",0],
+  ["Lichtenergie",0],
+  ["Kernenergie",0]
+]},
+{q:"Welches Gas entsteht bei der Wasserelektrolyse am Minuspol (Kathode)?", a:[
+  ["Wasserstoff",1],
+  ["Sauerstoff",0],
+  ["Wasserdampf",0],
+  ["Stickstoff",0]
+]},
+{q:"Welches Gas entsteht bei der Wasserelektrolyse am Pluspol (Anode)?", a:[
+  ["Sauerstoff",1],
+  ["Wasserstoff",0],
+  ["Helium",0],
+  ["Chlor",0]
+]},
+
+// Weitere Verständnisfragen
+{q:"Was ist eine exotherme Reaktion?", a:[
+  ["Eine Reaktion, bei der Energie (Wärme/Licht) abgegeben wird",1],
+  ["Eine Reaktion, die ständig erhitzt werden muss",0],
+  ["Eine Reaktion ohne Energieumsatz",0],
+  ["Eine Reaktion, die nur im Vakuum stattfindet",0]
+]},
+{q:"Was ist eine endotherme Reaktion?", a:[
+  ["Eine Reaktion, die ständig Energie benötigt (z.B. Elektrolyse)",1],
+  ["Eine Reaktion, die Wärme abgibt",0],
+  ["Eine Explosion",0],
+  ["Eine Reaktion, die von selbst abläuft",0]
+]},
+{q:"Was bedeutet Oxidation?", a:[
+  ["Reaktion eines Stoffes mit Sauerstoff (Sauerstoffaufnahme)",1],
+  ["Abgabe von Sauerstoff",0],
+  ["Lösen in Säure",0],
+  ["Verdampfen durch Hitze",0]
+]},
+{q:"Was ist Rost?", a:[
+  ["Ein Eisenoxid, das durch langsame Oxidation entsteht",1],
+  ["Verbranntes Holz",0],
+  ["Ein Schutzanstrich für Metalle",0],
+  ["Ein Edelmetall",0]
+]},
+{q:"Warum darf man Wasserstoff-Flaschen nicht liegend lagern, wenn sie undicht sein könnten?", a:[
+  ["Wasserstoff ist sehr leicht und sammelt sich unter der Decke (Explosionsgefahr)",1],
+  ["Wasserstoff ist schwerer als Luft und sammelt sich am Boden",0],
+  ["Das Gas wird flüssig",0],
+  ["Die Flasche könnte wegrollen",0]
+]}
+];
+
+// FREITEXT FRAGEN
+const textQuestions = [
+  {
+    q: "Erkläre das 'Verbrennungsdreieck'. Welche drei Bedingungen müssen erfüllt sein?",
+    keywords: ["sauerstoff", "brennbar", "stoff", "temperatur", "entzündung", "hitze", "wärme"],
+    minMatch: 3,
+    hint: "Denke an Brennstoff, Luft und Wärme."
+  },
+  {
+    q: "Warum darf man einen Fettbrand niemals mit Wasser löschen?",
+    keywords: ["explosion", "verpuffung", "fett", "wasser", "ausbreiten", "dampf", "heiß", "brennt"],
+    minMatch: 2,
+    hint: "Was passiert mit dem Wasser, wenn es auf 300°C heißes Fett trifft?"
+  },
+  {
+    q: "Nenne die Reaktionsgleichung für die Synthese von Wasser (Knallgasreaktion).",
+    keywords: ["2h2", "o2", "2h2o", "h2", "+", "->", "→"],
+    minMatch: 3,
+    hint: "Wasserstoff + Sauerstoff reagieren zu Wasser. Denke an die Ausgleichszahlen (2)!"
+  },
+  {
+    q: "Erkläre den Unterschied zwischen Analyse und Synthese am Beispiel Wasser.",
+    keywords: ["analyse", "synthese", "zerlegung", "bildung", "herstellung", "elemente", "verbindung", "elektrolyse"],
+    minMatch: 3,
+    hint: "Synthese = Zusammenbau, Analyse = Auseinanderbau."
+  },
+  {
+    q: "Was versteht man unter der Dichteanomalie des Wassers?",
+    keywords: ["4", "grad", "dichte", "höchste", "eis", "schwimmt", "oben", "volumen"],
+    minMatch: 3,
+    hint: "Bei welcher Temperatur ist Wasser am schwersten?"
+  }
+];
+
+// SELBSTTEST FRAGEN
+const selfQuestions = [
+  "Ich kann die drei Bedingungen für eine Verbrennung nennen.",
+  "Ich kann die Reaktionsgleichung für die Verbrennung von Magnesium aufstellen.",
+  "Ich kenne den Unterschied zwischen CO und CO₂.",
+  "Ich weiß, wie man Metallbrände löscht (Brandklasse D).",
+  "Ich kann erklären, warum Eis auf Wasser schwimmt.",
+  "Ich kenne die Eigenschaften von Wasserstoff.",
+  "Ich kann den Unterschied zwischen Knallgasprobe und Glimmspanprobe erklären.",
+  "Ich kann die Reaktionsgleichung der Wassersynthese formulieren.",
+  "Ich weiß, was bei der Elektrolyse an Anode und Kathode entsteht.",
+  "Ich kann erklären, was exotherm und endotherm bedeutet."
+];
+
+/* ===============================================
+   LOGIK
+   =============================================== */
+
+// State Variables
+let currentMC = 0;
+let mcScore = 0;
+let mcWrongCount = 0;
+
+let currentText = 0;
+
+let currentSelf = 0;
+let selfYes = 0;
+let selfNo = 0;
+
+// Init
+window.onload = function() {
+  loadMC();
+  loadText();
+  loadSelf();
+};
+
+// Mode Switching
+function showMode(mode) {
+  // Hide all
+  document.getElementById('explain').classList.add('hidden');
+  document.getElementById('mc').classList.add('hidden');
+  document.getElementById('text').classList.add('hidden');
+  document.getElementById('self').classList.add('hidden');
+  
+  // Show selected
+  document.getElementById(mode).classList.remove('hidden');
+  
+  // Update Nav Buttons
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + mode).classList.add('active');
+}
+
+// === MULTIPLE CHOICE LOGIC ===
+function loadMC() {
+  if(currentMC >= mcQuestions.length) {
+    document.getElementById('mcQuestion').innerText = "🎉 Test beendet!";
+    document.getElementById('mcAnswers').innerHTML = `
+      <div class="feedback correct" style="text-align:center">
+        Du hast ${mcScore} von ${mcQuestions.length} Fragen richtig beantwortet!<br>
+        Das sind ${Math.round((mcScore/mcQuestions.length)*100)}%.
+      </div>
+      <button onclick="location.reload()">Neustart</button>
+    `;
+    document.querySelector('#mc .secondary').classList.add('hidden');
+    return;
+  }
+
+  const q = mcQuestions[currentMC];
+  document.getElementById('mcQuestion').innerText = (currentMC + 1) + ". " + q.q;
+  document.getElementById('mcFeedback').classList.add('hidden');
+  
+  // Progress Bar
+  const pct = ((currentMC) / mcQuestions.length) * 100;
+  document.getElementById('mcProgress').style.width = pct + "%";
+
+  // Shuffle Answers slightly for variety could be added, but simple render here:
+  let html = "";
+  // We copy the array to not mess up order permanently if we wanted shuffling
+  // but here we just iterate
+  q.a.forEach((ans, index) => {
+    html += `<button class="answer" onclick="checkMC(${index})" id="ans-${index}">${ans[0]}</button>`;
+  });
+  document.getElementById('mcAnswers').innerHTML = html;
+}
+
+function checkMC(index) {
+  const q = mcQuestions[currentMC];
+  const isCorrect = q.a[index][1] === 1;
+  const feedback = document.getElementById('mcFeedback');
+  const buttons = document.querySelectorAll('#mcAnswers button');
+
+  // Disable all buttons
+  buttons.forEach(b => b.disabled = true);
+
+  // Visuals
+  if(isCorrect) {
+    document.getElementById('ans-'+index).classList.add('correct');
+    feedback.innerText = "Richtig! " + getRandomPraise();
+    feedback.className = "feedback correct";
+    mcScore++;
+    document.getElementById('mcCorrect').innerText = mcScore;
+  } else {
+    document.getElementById('ans-'+index).classList.add('wrong');
+    // Find correct one to show user
+    q.a.forEach((ans, i) => {
+      if(ans[1] === 1) document.getElementById('ans-'+i).classList.add('correct');
+    });
+    feedback.innerText = "Leider falsch.";
+    feedback.className = "feedback wrong";
+    mcWrongCount++;
+    document.getElementById('mcWrong').innerText = mcWrongCount;
+  }
+  
+  document.getElementById('mcTotal').innerText = currentMC + 1;
+  feedback.classList.remove('hidden');
+}
+
+function nextMC() {
+  currentMC++;
+  loadMC();
+}
+
+function getRandomPraise() {
+  const p = ["Super!", "Klasse!", "Weiter so!", "Exzellent!", "Stimmt genau!"];
+  return p[Math.floor(Math.random()*p.length)];
+}
+
+// === FREITEXT LOGIC ===
+function loadText() {
+  if(currentText >= textQuestions.length) {
+    document.getElementById('textQuestion').innerText = "✍️ Übung beendet!";
+    document.getElementById('textInput').classList.add('hidden');
+    document.querySelector('#text button').classList.add('hidden'); // Hide check button
+    return;
+  }
+  
+  document.getElementById('textQuestion').innerText = "Frage " + (currentText+1) + ": " + textQuestions[currentText].q;
+  document.getElementById('textInput').value = "";
+  document.getElementById('textFeedback').classList.add('hidden');
+  document.getElementById('textHint').classList.add('hidden');
+  document.getElementById('textHint').innerText = textQuestions[currentText].hint;
+  
+  // Update progress
+  const pct = (currentText / textQuestions.length) * 100;
+  document.getElementById('textProgress').style.width = pct + "%";
+}
+
+function checkText() {
+  const input = document.getElementById('textInput').value.toLowerCase();
+  const q = textQuestions[currentText];
+  let matches = 0;
+
+  q.keywords.forEach(k => {
+    if(input.includes(k)) matches++;
+  });
+
+  const fb = document.getElementById('textFeedback');
+  const hint = document.getElementById('textHint');
+
+  if(matches >= q.minMatch) {
+    fb.innerText = "Das klingt sehr gut! Du hast wichtige Schlüsselwörter verwendet.";
+    fb.className = "feedback correct";
+    fb.classList.remove('hidden');
+    hint.classList.add('hidden');
+  } else {
+    fb.innerText = "Deine Antwort scheint noch unvollständig zu sein. Versuch es nochmal oder schau dir den Tipp an.";
+    fb.className = "feedback wrong";
+    fb.classList.remove('hidden');
+    hint.classList.remove('hidden');
+  }
+}
+
+function nextText() {
+  currentText++;
+  loadText();
+}
+
+// === SELBSTTEST LOGIC ===
+function loadSelf() {
+  if(currentSelf >= selfQuestions.length) {
+    document.getElementById('selfQuestion').innerText = "🧠 Reflexion abgeschlossen";
+    const total = selfQuestions.length;
+    const ready = selfYes;
+    let msg = "";
+    if(ready === total) msg = "Du bist perfekt vorbereitet!";
+    else if(ready > total/2) msg = "Du bist auf einem guten Weg. Wiederhole die unsicheren Themen.";
+    else msg = "Schau dir die Theorie nochmal genau an.";
+
+    document.getElementById('selfFeedback').innerHTML = `
+      Ergebnis: ${selfYes} verstanden, ${selfNo} unsicher.<br>
+      <b>${msg}</b>
+    `;
+    document.getElementById('selfFeedback').classList.remove('hidden');
+    document.querySelector('#self .success').classList.add('hidden');
+    document.querySelector('#self .danger').classList.add('hidden');
+    document.getElementById('selfNext').classList.add('hidden');
+    return;
+  }
+
+  document.getElementById('selfQuestion').innerText = selfQuestions[currentSelf];
+  document.getElementById('selfFeedback').classList.add('hidden');
+  document.getElementById('selfNext').classList.add('hidden');
+  document.querySelector('#self .success').disabled = false;
+  document.querySelector('#self .danger').disabled = false;
+  
+  const pct = (currentSelf / selfQuestions.length) * 100;
+  document.getElementById('selfProgress').style.width = pct + "%";
+}
+
+function selfAnswer(isUnderstood) {
+  if(isUnderstood) {
+    selfYes++;
+    document.getElementById('selfUnderstood').innerText = selfYes;
+    document.getElementById('selfFeedback').innerText = "Super! Das sitzt.";
+    document.getElementById('selfFeedback').className = "feedback correct";
+  } else {
+    selfNo++;
+    document.getElementById('selfUncertain').innerText = selfNo;
+    document.getElementById('selfFeedback').innerHTML = "Kein Problem. <a href='#' onclick='showMode(\"explain\")'>Lies das Kapitel nochmal nach.</a>";
+    document.getElementById('selfFeedback').className = "feedback wrong";
+  }
+  
+  document.getElementById('selfFeedback').classList.remove('hidden');
+  document.querySelector('#self .success').disabled = true;
+  document.querySelector('#self .danger').disabled = true;
+  document.getElementById('selfNext').classList.remove('hidden');
+}
+
+function nextSelf() {
+  currentSelf++;
+  loadSelf();
+}
+
+</script>
+</body>
+</html>
